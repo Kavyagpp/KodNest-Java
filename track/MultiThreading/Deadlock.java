@@ -7,6 +7,7 @@ class Hospital implements Runnable {
     @Override
     public void run() {
         String threadName = Thread.currentThread().getName();
+
         if (threadName.equals("TOM")) {
             tomTreatement();
         } else {
@@ -16,12 +17,13 @@ class Hospital implements Runnable {
 
     void tomTreatement() {
         try {
-            synchronized (res2) { //Doctor
-                System.out.println("Tom has occupied" + res2);
+            synchronized (res2) {
+                System.out.println("Tom has occupied " + res2);
+
                 Thread.sleep(3000);
-                synchronized (res1) { //bed
-                    System.out.println("Tom has occupied" + res1);
-                    Thread.sleep(3000);
+
+                synchronized (res1) {
+                    System.out.println("Tom has occupied " + res1);
                 }
                 System.out.println("Tom has relesed" + res1);
             }
@@ -34,26 +36,27 @@ class Hospital implements Runnable {
 
     void jerryTreatement() {
         try {
-            synchronized (res1) { //Bed
-                System.out.println("jerry has occupied" + res1);
-                Thread.sleep(3000);
-                synchronized (res2) { //Doctor
-                    System.out.println("jerry has occupied" + res2);
-                    Thread.sleep(3000);
-                }
-                System.out.println("jerry has relesed" + res2);
-            }
-            System.out.println("jerry has relesed" + res1);
+            synchronized (res1) {
+                System.out.println("Jerry has occupied " + res1);
 
+                Thread.sleep(3000);
+
+                synchronized (res2) {
+                    System.out.println("Jerry has occupied " + res2);
+                }
+                System.out.println("Tom has relesed" + res2);
+            }
+            System.out.println("Tom has relesed" + res1);
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
 }
 
-class SyncBlock {
+public class Deadlock {
 
     public static void main(String[] args) {
+
         Hospital h = new Hospital();
 
         Thread t1 = new Thread(h);
@@ -61,6 +64,7 @@ class SyncBlock {
 
         t1.setName("TOM");
         t2.setName("JERRY");
+
         t1.start();
         t2.start();
     }
